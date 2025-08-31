@@ -16,7 +16,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
           username: configService.get('database.user'),
           password: configService.get('database.password'),
           database: configService.get('database.db'),
-          entities: [__dirname + '/../**/*.entity{.ts,.js}'],
+          // entities: [__dirname + '/../**/*.entity{.ts,.js}'],
+          autoLoadEntities:true,
           synchronize: isDev, // solo true en desarrollo
         };
       },
