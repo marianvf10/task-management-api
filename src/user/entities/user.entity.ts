@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column } from "typeorm";
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from "typeorm";
 
 @Entity()
 export class User {
@@ -11,17 +11,27 @@ export class User {
   @Column({ type: 'varchar', length: 30 })
   name: string;
 
-  @Column({ type: 'varchar', length: 15 })
+   @Column({ type: 'varchar', length: 30,nullable:true })
+  lastname: string;
+
+  @Column({ type: 'varchar', length: 15,unique:true })
   username: string;
 
-  @Column({ type: 'varchar', length: 40 })
+  @Column({ type: 'varchar', length: 40,unique:true })
   email: string;
 
-  @Column({ type: 'int' })
-  age: number;
+
+
+ @CreateDateColumn({ type: 'timestamp' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ type: 'timestamp' })
+  updatedAt: Date;
 
   @Column({ type: 'varchar' })
   password: string;
+
+
 
 //   @Column({ type: 'enum', enum: ['m', 'f', 'u'] })
 //   /**
