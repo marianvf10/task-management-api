@@ -1,5 +1,7 @@
+import { Type } from 'class-transformer';
 import {
   IsAlphanumeric,
+  IsDate,
   IsEmail,
   IsEnum,
   IsInt,
@@ -45,4 +47,9 @@ export class CreateUserDto {
     one special character`,
   })
   password: string;
+
+  //Este @type sirve para transformar una fecha que viene del cliente con formato 'AAAA-MM-DD' en una fecha de Tipo Date de Json
+  // @IsDate()
+  // @Type(() => Date)
+  // publishedAt: Date
 }
