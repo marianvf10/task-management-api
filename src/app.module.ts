@@ -2,9 +2,9 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { UsersModule } from './users/users.module';
 import { DatabaseModule } from './database/database.module';
 import { AppConfiguration } from './config/app.config';
+import { UserModule } from './user/user.module';
 
 @Module({
   imports: [
@@ -13,7 +13,7 @@ import { AppConfiguration } from './config/app.config';
       isGlobal: true, // opcional, hace ConfigService accesible en todos los módulos
     }),
     DatabaseModule,
-    UsersModule,
+    UserModule,
   ],
   controllers: [AppController],
   providers: [AppService],
