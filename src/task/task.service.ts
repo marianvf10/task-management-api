@@ -25,20 +25,32 @@ export class TaskService {
     }
   }
 
-  findAll() {
+  //TODO: paginar
+  async findAll() {
+    try {
+      const tasks = await this.taskRepository.find({})
+      return tasks;
+    } catch (error) {
+      this.handleDBExceptions(error)
+    }
     return `This action returns all task`;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} task`;
-  }
+  async findOne(id: string) {
+    const task = await this.taskRepository.findOneBy({id})
+    if (!task) {
+      throw new NotFoundException(`Task with id ${id} not found`)
+    }
+    return task;
+  } 
 
   update(id: number, updateTaskDto: UpdateTaskDto) {
     return `This action updates a #${id} task`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} task`;
+  async remove(id: string) {
+    const task = await this.findOne(id);
+    await this.taskRepository.remove(task)
   }
 
   private handleDBExceptions (error:any) {
