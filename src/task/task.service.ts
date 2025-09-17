@@ -4,6 +4,7 @@ import { UpdateTaskDto } from './dto/update-task.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Task } from './entities/task.entity';
+import { PaginationDto } from 'src/common/dtos/pagination.dto';
 
 @Injectable()
 export class TaskService {
@@ -26,9 +27,14 @@ export class TaskService {
   }
 
   //TODO: paginar
-  async findAll() {
+  async findAll(paginationDto: PaginationDto) {
+    
+    const { limit = 10, offset = 0 } = paginationDto;
     try {
-      const tasks = await this.taskRepository.find({})
+      const tasks = await this.taskRepository.find({
+        take: limit,
+        skip: offset
+      })
       return tasks;
     } catch (error) {
       this.handleDBExceptions(error)
