@@ -6,6 +6,7 @@ import { DatabaseModule } from './database/database.module';
 import { AppConfiguration } from './config/app.config';
 import { UserModule } from './user/user.module';
 import { TaskModule } from './task/task.module';
+import { CommonModule } from './common/common.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { TaskModule } from './task/task.module';
     DatabaseModule,
     UserModule,
     TaskModule,
+    CommonModule,
   ],
   controllers: [AppController],
   providers: [AppService],
