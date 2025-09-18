@@ -1,12 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { DatabaseModule } from './database/database.module';
-import { AppConfiguration } from './config/app.config';
-import { UserModule } from './user/user.module';
-import { TaskModule } from './task/task.module';
-import { CommonModule } from './common/common.module';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { DatabaseModule } from './database/database.module.js';
+import { AppConfiguration } from './config/app.config.js';
+import { UserModule } from './user/user.module.js';
+import { TaskModule } from './task/task.module.js';
+import { CommonModule } from './common/common.module.js';
 
 @Module({
   imports: [

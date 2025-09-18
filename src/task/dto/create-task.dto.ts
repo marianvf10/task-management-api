@@ -1,6 +1,6 @@
 import { IsDate, IsEnum, IsOptional, IsPositive, IsString, MinLength } from "class-validator";
 import { Transform } from 'class-transformer';
-import { parseDateFromDDMMYYYY } from "src/common/validators/dateValidators";
+import { parseDateFromDDMMYYYY } from '../../common/validators/dateValidators.js';
 export enum TaskStatus {
   PENDING = 'pending',
   IN_PROGRESS = 'in_progress',
