@@ -1,8 +1,8 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe, Query } from '@nestjs/common';
-import { TaskService } from './task.service';
-import { CreateTaskDto } from './dto/create-task.dto';
-import { UpdateTaskDto } from './dto/update-task.dto';
-import { PaginationDto } from 'src/common/dtos/pagination.dto';
+import { TaskService } from './task.service.js';
+import { CreateTaskDto } from './dto/create-task.dto.js';
+import { UpdateTaskDto } from './dto/update-task.dto.js';
+import { PaginationDto } from '../common/dtos/pagination.dto.js'; // ← CAMBIADO: src/ → ../
 
 @Controller('task')
 export class TaskController {
@@ -19,9 +19,14 @@ export class TaskController {
     return this.taskService.findAll(paginationDto);
   }
 
-  @Get(':id')
-  findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.taskService.findOne(id);
+  // @Get(':id')
+  // findOne(@Param('id', ParseUUIDPipe) id: string) {
+  //   return this.taskService.findOne(id);
+  // }
+
+  @Get(':term')
+  findOne(@Param('term') term: string) {
+    return this.taskService.findOne(term);
   }
 
   @Patch(':id')
