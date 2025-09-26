@@ -11,7 +11,7 @@ import {InjectRepository} from '@nestjs/typeorm';
 import {Repository} from 'typeorm';
 import {Task} from './entities/task.entity.js';
 import {PaginationDto} from 'src/common/dtos/pagination.dto.js';
-import { validate as isUUID } from 'uuid';
+import {validate as isUUID} from 'uuid';
 @Injectable()
 export class TaskService {
   private readonly logger = new Logger('TaskService');
@@ -49,7 +49,7 @@ export class TaskService {
   async findOne(term: string): Promise<Task> {
     let task: Task | null;
     console.log('Term:', term);
-    if (isUUID (term)) {
+    if (isUUID(term)) {
       task = await this.taskRepository.findOneBy({id: term});
     } else {
       console.log('No es UUID');
@@ -68,8 +68,28 @@ export class TaskService {
     return task;
   }
 
-  update(id: number, updateTaskDto: UpdateTaskDto) {
-    return `This action updates a #${id} task`;
+  async update(id: string, updateTaskDto: UpdateTaskDto): Promise<Task> {
+    console.log('ID:', id);
+    console.log('UpdateTaskDto:', updateTaskDto);
+
+    const task = await this.taskRepository.preload({
+      id,
+      ...updateTaskDto,
+    });
+
+    if (!task) {
+      throw new NotFoundException(`Task with id '${id}' not found`);
+    }
+
+    try {
+      await this.taskRepository.save(task);
+      return task;
+    } catch (error) {
+      // Maneja el error específico de la base de datos
+      // handleDBExceptions debería lanzar una excepción,
+      // pero por seguridad agregamos esto:
+      throw new InternalServerErrorException('Failed to update task');
+    }
   }
 
   async remove(id: string): Promise<void> {
@@ -77,25 +97,25 @@ export class TaskService {
     await this.taskRepository.remove(task);
   }
 
-// Opción 1: Especificar que handleDBExceptions nunca retorna
-async create(createTaskDto: CreateTaskDto): Promise<Task> {
-  try {
-    const task = this.taskRepository.create(createTaskDto);
-    await this.taskRepository.save(task);
-    return task;
-  } catch (error) {
-    this.handleDBExceptions(error); // Esta función debe lanzar una excepción
-    throw new Error('Unexpected error'); // Fallback (nunca debería ejecutarse)
+  // Opción 1: Especificar que handleDBExceptions nunca retorna
+  async create(createTaskDto: CreateTaskDto): Promise<Task> {
+    try {
+      const task = this.taskRepository.create(createTaskDto);
+      await this.taskRepository.save(task);
+      return task;
+    } catch (error) {
+      this.handleDBExceptions(error); // Esta función debe lanzar una excepción
+      throw new Error('Unexpected error'); // Fallback (nunca debería ejecutarse)
+    }
   }
-}
 
-// Asegúrate de que tu método handleDBExceptions tenga esta firma:
-private handleDBExceptions(error: any): never {
-  if (error.code === '23505') {
-    throw new BadRequestException('Task already exists');
+  // Asegúrate de que tu método handleDBExceptions tenga esta firma:
+  private handleDBExceptions(error: any): never {
+    if (error.code === '23505') {
+      throw new BadRequestException('Task already exists');
+    }
+
+    console.error('Unexpected database error:', error);
+    throw new InternalServerErrorException('Unexpected server error');
   }
-  
-  console.error('Unexpected database error:', error);
-  throw new InternalServerErrorException('Unexpected server error');
-}
 }
