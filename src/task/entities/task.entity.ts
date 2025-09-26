@@ -38,6 +38,12 @@ export class Task {
   })
   priority: TaskPriority;
 
+    @Column('text',{
+      array:true,
+      default:[]
+  })
+  tags: string[];
+
   @Column({type: 'timestamp', nullable: true})
   dueDate: Date;
 
