@@ -1,8 +1,8 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe, Query } from '@nestjs/common';
-import { TaskService } from './task.service.js';
-import { CreateTaskDto } from './dto/create-task.dto.js';
-import { UpdateTaskDto } from './dto/update-task.dto.js';
-import { PaginationDto } from '../common/dtos/pagination.dto.js'; // ← CAMBIADO: src/ → ../
+import { TaskService } from './task.service';
+import { CreateTaskDto } from './dto/create-task.dto';
+import { UpdateTaskDto } from './dto/update-task.dto';
+import { PaginationDto } from '../common/dtos/pagination.dto'; // ← CAMBIADO: src/ → ../
 
 @Controller('task')
 export class TaskController {
