@@ -5,13 +5,13 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import {CreateTaskDto} from './dto/create-task.dto.js';
-import {UpdateTaskDto} from './dto/update-task.dto.js';
+import {CreateTaskDto} from './dto/create-task.dto';
+import {UpdateTaskDto} from './dto/update-task.dto';
 import {InjectRepository} from '@nestjs/typeorm';
 import {Repository} from 'typeorm';
-import {Task} from './entities/task.entity.js';
-import {PaginationDto} from 'src/common/dtos/pagination.dto.js';
-import {validate as isUUID} from 'uuid';
+import {Task} from './entities/task.entity';
+import {PaginationDto} from 'src/common/dtos/pagination.dto';
+// import {validate as isUUID} from 'uuid';
 @Injectable()
 export class TaskService {
   private readonly logger = new Logger('TaskService');
@@ -48,8 +48,20 @@ export class TaskService {
 
   async findOne(term: string): Promise<Task> {
     let task: Task | null;
-    console.log('Term:', term);
-    if (isUUID(term)) {
+    //Se comenta este if porque no se usa uuid
+    // if (isUUID(term)) {
+    //   task = await this.taskRepository.findOneBy({id: term});
+    // } else {
+    //   console.log('No es UUID');
+    //   const queryBuilder = this.taskRepository.createQueryBuilder('task');
+    //   task = await queryBuilder
+    //     .where('UPPER(task.title) = UPPER(:title)', {
+    //       title: term,
+    //     })
+    //     .getOne();
+    // }
+
+    if (term.length === 36)  {
       task = await this.taskRepository.findOneBy({id: term});
     } else {
       console.log('No es UUID');
