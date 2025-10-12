@@ -1,5 +1,12 @@
-import { MinLength } from 'class-validator';
-import {PrimaryGeneratedColumn, Column, CreateDateColumn, Entity, BeforeInsert} from 'typeorm';
+import {Documento} from '../../documento/entities/documento.entity';
+import {
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  Entity,
+  BeforeInsert,
+  OneToMany,
+} from 'typeorm';
 export enum TaskStatus {
   PENDING = 'pending',
   IN_PROGRESS = 'in_progress',
@@ -38,9 +45,9 @@ export class Task {
   })
   priority: TaskPriority;
 
-    @Column('text',{
-      array:true,
-      default:[]
+  @Column('text', {
+    array: true,
+    default: [],
   })
   tags: string[];
 
@@ -55,4 +62,7 @@ export class Task {
 
   @Column({type: 'timestamp', nullable: true})
   completedAt: Date;
+
+  @OneToMany(() => Documento, documento => documento.task)
+  documentos: Documento[];
 }
