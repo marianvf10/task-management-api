@@ -63,6 +63,6 @@ export class Task {
   @Column({type: 'timestamp', nullable: true})
   completedAt: Date;
 
-  @OneToMany(() => Documento, documento => documento.task)
+  @OneToMany(() => Documento, documento => documento.task,{cascade:true,eager:true})
   documentos: Documento[];
 }

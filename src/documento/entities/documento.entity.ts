@@ -25,6 +25,6 @@ export class Documento {
   @Column({type: 'timestamp', nullable: true})
   deletedAt: Date;
 
-  @ManyToOne(() => Task, task => task.documentos)
+  @ManyToOne(() => Task, task => task.documentos,{onDelete:'CASCADE'}) //Al utilizar onDelete:'CASCADE', si se elimina una tarea, se eliminan sus documentos asociados
   task: Task;
 }
