@@ -11,6 +11,7 @@ import {InjectRepository} from '@nestjs/typeorm';
 import {Repository} from 'typeorm';
 import {Task} from './entities/task.entity';
 import {PaginationDto} from 'src/common/dtos/pagination.dto';
+import {Documento} from 'src/documento/entities/documento.entity';
 // import {validate as isUUID} from 'uuid';
 @Injectable()
 export class TaskService {
@@ -19,17 +20,9 @@ export class TaskService {
   constructor(
     @InjectRepository(Task)
     private readonly taskRepository: Repository<Task>,
+    @InjectRepository(Documento)
+    private readonly documentoRepository: Repository<Documento>,
   ) {}
-
-  // async create(createTaskDto: CreateTaskDto) {
-  //   try {
-  //     const task = this.taskRepository.create(createTaskDto); //Solo crea la instancia del producto
-  //     await this.taskRepository.save(task); //De esta manera guarda el registro en la base de datos
-  //     return task;
-  //   } catch (error) {
-  //     this.handleDBExceptions(error);
-  //   }
-  // }
 
   //TODO: paginar
   async findAll(paginationDto: PaginationDto) {
@@ -43,7 +36,6 @@ export class TaskService {
     } catch (error) {
       this.handleDBExceptions(error);
     }
-    return `This action returns all task`;
   }
 
   async findOne(term: string): Promise<Task> {
@@ -61,7 +53,7 @@ export class TaskService {
     //     .getOne();
     // }
 
-    if (term.length === 36)  {
+    if (term.length === 36) {
       task = await this.taskRepository.findOneBy({id: term});
     } else {
       console.log('No es UUID');
@@ -70,6 +62,7 @@ export class TaskService {
         .where('UPPER(task.title) = UPPER(:title)', {
           title: term,
         })
+        .leftJoinAndSelect('task.documentos', 'documentoS')
         .getOne();
     }
 
@@ -129,5 +122,52 @@ export class TaskService {
 
     console.error('Unexpected database error:', error);
     throw new InternalServerErrorException('Unexpected server error');
+  }
+
+  //Ejemplo de crear registros con relaciones
+
+  async createTaskWithDocuments(createTaskDto: CreateTaskDto) {
+    try {
+      const {documentos, ...taskDetails} = createTaskDto;
+      const task = this.taskRepository.create({
+        ...taskDetails,
+        documentos: documentos.map(documento =>
+          this.documentoRepository.create({url: documento.url}),
+        ),
+      });
+
+      await this.taskRepository.save(task);
+      return task;
+    } catch (error) {
+      this.handleDBExceptions(error);
+    }
+  }
+
+  async deleteAllTasks() {
+    //A futuro agregar condiciones de entorno para determinar si se pueden eliminar todas las tareas, en caso de estar en produccion o desarrollo
+    const query = this.taskRepository.createQueryBuilder('task');
+    try {
+      return await query.delete().where({}).execute();
+    } catch (error) {
+      this.handleDBExceptions(error);
+    }
+  }
+
+  async runSeedTask() {
+    {
+      //Ejemplo de insercion masiva de datos
+      await this.deleteAllTasks();
+
+      //Initial data es un json con datos de ejemplo
+      // const tasks= initialData.tasks;
+      const insertPromises = [];
+      // tasks.forEach(task => {
+      //   const newTask = ;
+      //   insertPromises.push(this.taskRepository.create(task);
+      // });
+
+      await Promise.all(insertPromises); //Esperar a que todas las promesas se resuelvan antes de continuar
+      return true;
+    }
   }
 }

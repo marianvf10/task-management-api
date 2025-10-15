@@ -5,10 +5,12 @@ import {
   IsOptional,
   IsPositive,
   IsString,
+  IsUUID,
   MinLength,
 } from 'class-validator';
 import {Transform} from 'class-transformer';
 import {parseDateFromDDMMYYYY} from '../../common/validators/dateValidators.js';
+import { Documento } from 'src/documento/entities/documento.entity.js';
 export enum TaskStatus {
   PENDING = 'pending',
   IN_PROGRESS = 'in_progress',
@@ -47,13 +49,18 @@ export class CreateTaskDto {
   @IsDate()
   dueDate: Date;
 
-  @IsPositive()
-  userId: number;
+  @IsUUID()
+  userId: string;
 
   @IsString({each: true})
   @IsArray()
   @IsOptional()
   tags: string[];
+
+  
+  @IsArray()
+  @IsOptional()
+  documentos: Documento[];
 
   //Ejemplo de array de strings
   // @IsString({each:true}) //Para asegurarse que cada elemento del array sea un string
