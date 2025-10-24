@@ -8,6 +8,7 @@ import { UserModule } from './user/user.module';
 import { TaskModule } from './task/task.module';
 import { CommonModule } from './common/common.module';
 import { DocumentoModule } from './documento/documento.module';
+import { FilesModule } from './files/files.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { DocumentoModule } from './documento/documento.module';
     TaskModule,
     CommonModule,
     DocumentoModule,
+    FilesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
